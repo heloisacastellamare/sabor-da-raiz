@@ -41,5 +41,10 @@ app.get("/api/receitas", (req, res) => {
     }
 })
 
+// Rota para servir index.html (deve estar por último)
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "index.html"));
+})
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`))
