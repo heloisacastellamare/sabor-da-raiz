@@ -1,5 +1,7 @@
 const Database = require("better-sqlite3");
-const db = new Database("./receitas.db");
+const path = require("path");
+const dbPath = path.join(__dirname, "receitas.db");
+const db = new Database(dbPath);
 
 db.prepare(`CREATE TABLE IF NOT EXISTS receitas (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
