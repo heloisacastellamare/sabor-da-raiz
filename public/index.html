@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <style> 
+    .font-pacifico {
+    font-family: 'Pacifico', sans-serif;
+    } 
+    .font-montserrat{
+    font-family: 'Montserrat', sans-serif;  
+    }
+    .font-lilita-one{
+        font-family: 'Lilita One';
+    }
+
+</style>
+
+</head>
+<body class="bg-lime-100">
+    <header class="bg-green-700">
+    <nav>
+        <p class="text-3xl font-pacifico text-white text-center p-6 bg-green-700 ">Sabor de Raiz!</p>
+    </nav>
+    </header>
+    <main>
+        <header class="flex items-center justify-center">
+            <img class="w-96" src="img/legumes.png" alt="A imagem contém alguns alimentos verdes como Blocólis e Abobrinha.Também há a presença de cascas de legumes e frutas sendo elas: Cebola, Cenoura, Melancia e Banana">
+            <div class="p-4">
+            <h2 class="text-2xl font-pacifico text-green-700">Transforme Sobras em Sabor!</h2>
+
+            <p class="text-sm font-montserrat text-gray-700 max-w-sm">Aqui você vai aprender a preparar receitas deliciosas usando cascas, talos e sobras de alimentos que iriam para  lixo. Economize e evite desperdícios enquanto cria pratos incríveis.</p>
+            </div>
+        </header>
+
+        <div class="w-full h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
+
+        <p class="text-2xl font-pacifico text-green-700 flex justify-center p-5">Confira Nossas Receitas:</p>
+
+        <div class="w-full h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
+
+        <div id="receitasContainer" class="flex flex-wrap justify-center p-4"></div>
+
+        <div id="popup" class="fixed inset-0 bg-green-800 bg-opacity-50 flex justify-center items-center hidden ">
+            <div class="bg-white rounded-xl p-6 max-w-md shadow-lg">
+            <h2 id="popupTitle" class="text-green-700 font-bold text-xl mb-2">Bolinho de Talos</h2>
+            <p id="popupTime" class="text-gray-800 mb-2">⏱<strong>Tempo de Preparo:</strong> 30 minutos</p>
+            <h3 class="text-green-700 font-semibold mb-1">Ingredientes:</h3>
+            
+            <p id="popupIngredients" class="text-gray-700 mb-2"></p>
+            <h3 class="text-green-700 font-semibold mb-1">Modo de Preparo:</h3>
+            
+            <p id="popupInstructions" class="text-gray-700 mb-4"></p>
+
+    <button onclick="fecharPopup()" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800">Fechar</button>
+  </div>
+</div>
+    <header class="bg-green-700">
+        <p class="text-2xl font-pacifico text-white flex justify-center p-5">Contribua com a nossa plataforma e adicione sua própria receita!</p>
+    </header>
+
+        <div class="flex justify-center items-center bg-lime-200 p-8 font-montserrat">
+            <form id="recipeForm" enctype="multipart/form-data">
+
+                <!--Titulo da receita-->
+                <div class="flex flex-col p-5">
+                <label for="Receitas" class="font-semibold text-green-800 pr-1px mb-2">Titulo da Receita:</label>
+                <input type="text" id="nome" name="recipeName" placeholder="Digite o título da receita..." class="text-gray-800 px-6 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-700" required>
+                </div>
+
+                    <div class="flex justify-center">
+                        <!--Ingredientes-->
+                        <div class="flex flex-col p-5">
+                        <label for="Ingredientes" class="font-semibold text-green-800 mb-2">Ingredientes:</label> 
+                        <textarea id="ingredientes" name="ingredients" placeholder="Liste os ingredientes da receita..." class="text-gray-800 px-6 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-700 overflow-hidden" required></textarea>
+                        </div>
+
+
+                        <!--Modo de preparo-->
+                        <div class="flex flex-col p-5">
+                        <label for="Preparo" class="font-semibold text-green-800 mb-2">Modo de Preparo:</label>
+                        <textarea id="preparo" name="modo_preparo" placeholder="Descreva o modo de preparo..." class="text-gray-800 px-6 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-700 overflow-hidden" required></textarea>
+                        </div>
+                    </div>
+
+                <!--Tempo de preparo-->
+                <div class="flex flex-col p-5">
+                <label for="preparo" class="font-semibold text-green-800 mb-2">Tempo de Preparo:</label>
+                <input type="text" id="tempo" name="prepTime" placeholder="Ex: 40 minutos..." class="text-gray-800 px-6 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-700" required>
+                </div>
+
+                <!--Upload da foto-->
+                <div class="flex flex-col p-5">
+                    <label for="foto" class="font-semibold text-green-800 mb-2">Foto da receita</label>
+                    <input type="file" id="foto" name="recipeImage" accept="image/*" class="text-gray-800 px-6 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-700">
+                </div>
+
+                <!--Botões-->
+                <div class="font-montserrat flex justify-center gap-2">
+                    <button class="px-4 py-2 rounded-lg bg-green-700 text-white hover:bg-green-800 transition duration-500 ease-in-out">Enviar</button>
+                    <button class="px-4 py-2 rounded-lg bg-lime-100 text-black hover:bg-red-500 transition duration-500 ease-in-out hover:text-white">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <div id="messageBox" class="hidden fixed bottom-4 right-4 bg-green-700 text-white p-3 rounded shadow">
+  Receita salva com sucesso!
+</div>
+
+    <div id="modal" class="hidden fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white rounded-lg shadow-lg p-6 max-w-md w-full">
+      <h2 id="modalTitle" class="text-xl font-bold mb-4"></h2>
+      <p id="modalIngredientes" class="mb-2"></p>
+      <p id="modalPreparo" class="mb-4"></p>
+      <button onclick="closeModal()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded">Fechar</button>
+    </div>
+  </div>
+  </div>
+</div>
+
+    <footer>
+
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
